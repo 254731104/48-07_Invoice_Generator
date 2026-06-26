@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3BPS9C33HN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3BPS9C33HN');
+</script>
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4777085562103932" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Invoice Generator Free</title>
+  <meta name="description" content="Frequently asked questions about Invoice Generator Free. Learn how to create professional invoices, download PDFs, and more.">
+  <link rel="canonical" href="https://invoice-generator-69h.pages.dev/faq.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { dark: '#1a1a2e', darker: '#16213e', accent: '#4ecca3' } } } }</script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: light; }
+    
+      a { color: #60a5fa; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-dark text-gray-900 dark:text-gray-200 transition-colors">
+  <nav class="bg-white dark:bg-darker shadow-sm py-4">
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+      <a href="./index.html" class="text-xl font-bold text-blue-600 dark:text-blue-400">Invoice Generator Free</a>
+      <div class="flex gap-6 text-sm">
+        <a href="./index.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Home</a>
+        <a href="./about.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">About</a>
+        <a href="./faq.html" class="text-blue-600 dark:text-blue-400 font-medium">FAQ</a>
+        <a href="./contact.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Contact</a>
+        <a href="./blog/index.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Blog</a>
+        <button onclick="toggleDark()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 ml-4" title="Toggle dark mode"><i data-lucide="moon" class="w-5 h-5 dark:hidden"></i><i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i></button>
+      </div>
+    </div>
+  </nav>
+  <main class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-4 dark:text-white">Frequently Asked Questions</h1>
+    <p class="text-gray-600 mb-8">Find quick answers to common questions about our free invoice generator.</p>
+    <div class="space-y-3" id="faqContainer"></div>
+  </main>
+  <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+      <p>&copy; 2026 Invoice Generator Free. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    const faqs = [
+      ["Is Invoice Generator Free really free?", "Yes, our invoice generator is 100% free to use. There are no hidden charges, subscription fees, or limitations on the number of invoices you can create. Every feature is available without any payment."],
+      ["Do you store my invoice data?", "No. All data entry and calculation happens entirely in your browser. We do not collect, store, or transmit any of the information you enter into the invoice generator. Your data stays on your device only."],
+      ["Can I use the generated invoices for business purposes?", "Absolutely. The invoices you generate are professionally formatted and can be used for freelance work, consulting, small business billing, or any commercial purpose. However, we recommend confirming with a tax professional regarding your local requirements."],
+      ["What formats can I download my invoice in?", "You can download your invoice as a PDF file using your browser's print functionality. Simply click the Print/Download button, and choose 'Save as PDF' as your printer destination."],
+      ["Which currencies are supported?", "Our tool supports any currency. You can customize the currency symbol in the invoice settings. The calculator handles all major currencies including USD, EUR, GBP, CAD, AUD, and more."],
+      ["Can I edit the invoice after creating it?", "Yes. You can modify any field at any time before downloading. All changes are reflected instantly in the invoice preview. Once you print/download the PDF, you'll need to create a new invoice or edit the existing one."],
+      ["Do you offer an API or bulk invoicing?", "Currently, our tool is designed for individual invoice creation. If you need bulk invoicing or an API integration, please <a href=\"/contact.html\">contact us</a> and let us know your requirements."],
+    ];
+    const container = document.getElementById('faqContainer');
+    faqs.forEach(([q, a], i) => {
+      const div = document.createElement('div');
+      div.className = 'card-bg bg-white rounded-lg border overflow-hidden';
+      div.innerHTML = `
+        <button onclick="toggleFaq(${i})" class="w-full flex justify-between items-center p-5 text-left font-semibold hover:bg-gray-50 transition">
+          <span>${q}</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 transition-transform" id="icon-${i}"></i>
+        </button>
+        <div id="answer-${i}" class="hidden px-5 pb-5 text-gray-600 text-sm leading-relaxed">${a}</div>`;
+      container.appendChild(div);
+    });
+    function toggleFaq(i) {
+      const el = document.getElementById(`answer-${i}`);
+      const icon = document.getElementById(`icon-${i}`);
+      el.classList.toggle('hidden');
+      icon.style.transform = el.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    }
+    lucide.createIcons();
+  </script>
+<script>
+if (localStorage.getItem('dark') === 'true') { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+function toggleDark() { document.documentElement.classList.toggle('dark'); localStorage.setItem('dark', document.documentElement.classList.contains('dark')); lucide.createIcons(); }
+lucide.createIcons();
+</script>
+</body>
+</html>

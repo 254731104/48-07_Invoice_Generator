@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://invoice-generator-69h.pages.dev/sitemap.xml

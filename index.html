@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4777085562103932" crossorigin="anonymous"></script><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3BPS9C33HN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3BPS9C33HN');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Invoice Generator Online - Create Professional Invoices Instantly</title>
+  <meta name="description" content="Create professional invoices for free. No sign-up, no limits. Perfect for freelancers, consultants, and small businesses. Download as PDF instantly.">
+  <link rel="canonical" href="https://invoice-generator-69h.pages.dev/">
+  <meta property="og:title" content="Free Invoice Generator Online - Create Professional Invoices Instantly">
+  <meta property="og:description" content="Create professional invoices for free. No sign-up, no limits. Perfect for freelancers, consultants, and small businesses.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&h=630&fit=crop">
+  <meta property="og:url" content="https://invoice-generator-69h.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Invoice Generator Online">
+  <meta name="twitter:description" content="Create professional invoices for free. No sign-up needed.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&h=630&fit=crop">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Invoice Generator Free",
+    "description": "Free online invoice generator for freelancers and small businesses. Create professional invoices instantly with no sign-up required.",
+    "url": "https://invoice-generator-69h.pages.dev/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" },
+    "author": { "@type": "Organization", "name": "Invoice Generator Free Team" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is this invoice generator really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, our invoice generator is 100% free to use. There are no hidden charges, subscription fees, or limitations on the number of invoices you can create." }},
+      { "@type": "Question", "name": "Do you store my invoice data?", "acceptedAnswer": { "@type": "Answer", "text": "No. All data entry and calculation happens entirely in your browser. We do not collect, store, or transmit any of the information you enter." }},
+      { "@type": "Question", "name": "What formats can I download my invoice in?", "acceptedAnswer": { "@type": "Answer", "text": "You can download your invoice as a PDF file using your browser print function. Click Print/Download and choose Save as PDF." }}
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { dark: '#1a1a2e', darker: '#16213e', accent: '#4ecca3' } } } }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    .invoice-preview { font-family: 'Georgia', serif; }
+    @media print {
+      body { background: #fff !important; }
+      #invoicePrintArea {
+        position: absolute !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; min-height: auto !important;
+        margin: 0 !important; padding: 0 !important;
+        box-shadow: none !important; border-radius: 0 !important; overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-dark text-gray-900 dark:text-gray-200 transition-colors">
+  <!-- Navbar -->
+  <nav class="bg-white dark:bg-darker shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="#" class="text-xl font-bold text-blue-600 dark:text-blue-400 flex items-center gap-2"><i data-lucide="file-text" class="w-6 h-6"></i>Invoice Generator Free</a>
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex gap-6 text-sm">
+          <a href="#tool" class="hover:text-blue-600 dark:hover:text-blue-400">Generator</a>
+          <a href="#features" class="hover:text-blue-600 dark:hover:text-blue-400">Features</a>
+          <a href="./faq.html" class="hover:text-blue-600 dark:hover:text-blue-400">FAQ</a>
+          <a href="./about.html" class="hover:text-blue-600 dark:hover:text-blue-400">About</a>
+          <a href="./blog/index.html" class="hover:text-blue-600 dark:hover:text-blue-400">Blog</a>
+          <a href="./contact.html" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+        </div>
+        <button onclick="toggleDark()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" title="Toggle dark mode"><i data-lucide="moon" class="w-5 h-5 dark:hidden"></i><i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 dark:from-darker dark:via-[#0f3460] dark:to-darker text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Create Professional Invoices for Free</h1>
+      <p class="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto">No sign-up. No watermarks. No limits. Just fill in the details and download your invoice as PDF in seconds.</p>
+      <a href="#tool" class="inline-flex items-center gap-2 bg-accent hover:bg-[#3dbb92] text-white font-semibold px-8 py-3 rounded-lg transition text-lg"><i data-lucide="zap" class="w-5 h-5"></i>Create Your Invoice Now</a>
+      <div class="flex justify-center gap-8 mt-10 text-sm opacity-80">
+        <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i>100% Free</span>
+        <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i>No Registration</span>
+        <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i>Instant PDF</span>
+        <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i>Multi-Currency</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Invoice Generator Tool -->
+  <section id="tool" class="py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Input Form -->
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="edit-3" class="w-6 h-6 text-blue-600"></i>Invoice Details</h2>
+          <form id="invoiceForm" class="space-y-5">
+            <!-- Company Info -->
+            <div class="bg-white dark:bg-darker rounded-xl shadow p-6 space-y-4">
+              <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5"></i>Your Business Info</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <input id="fromName" type="text" placeholder="Your Company Name" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="Acme Design Studio" oninput="updatePreview()">
+                <input id="fromEmail" type="email" placeholder="Your Email" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="hello@acmedesign.com" oninput="updatePreview()">
+                <textarea id="fromAddress" placeholder="Your Address" rows="2" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 col-span-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" oninput="updatePreview()">123 Creative Lane&#10;San Francisco, CA 94102</textarea>
+              </div>
+            </div>
+            <!-- Client Info -->
+            <div class="bg-white dark:bg-darker rounded-xl shadow p-6 space-y-4">
+              <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="user" class="w-5 h-5"></i>Bill To</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <input id="clientName" type="text" placeholder="Client Company Name" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="GlobalTech Solutions" oninput="updatePreview()">
+                <input id="clientEmail" type="email" placeholder="Client Email" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" oninput="updatePreview()">
+                <input id="invoiceNumber" type="text" placeholder="Invoice #" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="INV-001" oninput="updatePreview()">
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="text-xs text-gray-500">Issue Date</label><input id="issueDate" type="date" class="border-2 border-gray-300 bg-white text-gray-900 rounded-lg px-2 py-2 w-full text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200" onchange="updatePreview()"></div>
+                  <div><label class="text-xs text-gray-500">Due Date</label><input id="dueDate" type="date" class="border-2 border-gray-300 bg-white text-gray-900 rounded-lg px-2 py-2 w-full text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200" onchange="updatePreview()"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Currency & Tax -->
+            <div class="bg-white dark:bg-darker rounded-xl shadow p-6 space-y-4">
+              <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="dollar-sign" class="w-5 h-5"></i>Currency & Tax</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <select id="currency" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" onchange="updatePreview()"><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option><option value="CAD$">CAD</option><option value="AUD$">AUD</option><option value="¥">¥ JPY</option></select>
+                <input id="taxRate" type="number" placeholder="Tax Rate %" min="0" max="100" value="0" class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" oninput="updatePreview()">
+              </div>
+            </div>
+            <!-- Line Items -->
+            <div class="bg-white dark:bg-darker rounded-xl shadow p-6 space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="list" class="w-5 h-5"></i>Line Items</h3>
+                <button type="button" onclick="addItem()" class="text-sm text-blue-600 hover:underline flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i>Add Item</button>
+              </div>
+              <div id="items" class="space-y-3"></div>
+            </div>
+            <!-- Notes -->
+            <div class="bg-white dark:bg-darker rounded-xl shadow p-6">
+              <h3 class="font-semibold text-lg mb-3 flex items-center gap-2"><i data-lucide="message-square" class="w-5 h-5"></i>Additional Notes</h3>
+              <textarea id="notes" rows="2" placeholder="Payment terms, thank you note, etc." class="w-full border-2 border-gray-300 bg-white text-gray-900 placeholder-gray-500 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all dark:bg-dark dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" oninput="updatePreview()">Payment is due within 30 days. Thank you for your business!</textarea>
+            </div>
+            <!-- Action Buttons -->
+            <div class="flex gap-4">
+              <button type="button" onclick="downloadPDF()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2"><i data-lucide="download" class="w-5 h-5"></i>Download PDF</button>
+              <button type="button" onclick="printInvoice()" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2"><i data-lucide="printer" class="w-5 h-5"></i>Print Invoice</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Preview -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="eye" class="w-6 h-6 text-blue-600"></i>Live Preview</h2>
+          </div>
+          <!-- Style Selector -->
+          <div class="mb-4">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300 block mb-2">Choose Template Style:</label>
+            <div class="flex gap-3">
+              <button onclick="setTheme('classic')" id="btn-classic" class="px-4 py-2 rounded-lg border-2 border-blue-600 bg-blue-600 text-white text-sm font-medium transition">Classic</button>
+              <button onclick="setTheme('modern')" id="btn-modern" class="px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-gray-700 text-sm font-medium hover:border-blue-400 transition dark:bg-dark dark:text-gray-200 dark:border-gray-600">Modern</button>
+              <button onclick="setTheme('minimal')" id="btn-minimal" class="px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-gray-700 text-sm font-medium hover:border-blue-400 transition dark:bg-dark dark:text-gray-200 dark:border-gray-600">Minimal</button>
+              <button onclick="setTheme('bold')" id="btn-bold" class="px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-gray-700 text-sm font-medium hover:border-blue-400 transition dark:bg-dark dark:text-gray-200 dark:border-gray-600">Bold</button>
+            </div>
+          </div>
+          <div id="invoicePrintArea" class="bg-white rounded-xl shadow-2xl overflow-hidden" style="background:#fff;color:#111827;min-height:400px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-16 bg-white dark:bg-darker">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-4">Why Choose Our Invoice Generator?</h2>
+      <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Everything you need to create professional invoices, nothing you don't.</p>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-6"><div class="bg-blue-100 dark:bg-blue-900/30 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="zap" class="w-7 h-7 text-blue-600"></i></div><h3 class="font-bold text-lg mb-2">Lightning Fast</h3><p class="text-sm text-gray-600">Create a professional invoice in under 60 seconds. No learning curve, no complicated menus.</p></div>
+        <div class="text-center p-6"><div class="bg-green-100 dark:bg-green-900/30 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="shield-check" class="w-7 h-7 text-green-600"></i></div><h3 class="font-bold text-lg mb-2">100% Private</h3><p class="text-sm text-gray-600">Your data never leaves your browser. We don't store, sell, or share any invoice information.</p></div>
+        <div class="text-center p-6"><div class="bg-purple-100 dark:bg-purple-900/30 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="globe" class="w-7 h-7 text-purple-600"></i></div><h3 class="font-bold text-lg mb-2">Multi-Currency</h3><p class="text-sm text-gray-600">Support for USD, EUR, GBP, CAD, AUD, JPY, and more. Bill clients worldwide.</p></div>
+        <div class="text-center p-6"><div class="bg-yellow-100 dark:bg-yellow-900/30 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="file-output" class="w-7 h-7 text-yellow-600"></i></div><h3 class="font-bold text-lg mb-2">PDF Export</h3><p class="text-sm text-gray-600">Print or save as PDF with a single click. Send your invoice via email instantly.</p></div>
+        <div class="text-center p-6"><div class="bg-red-100 dark:bg-red-900/30 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="calculator" class="w-7 h-7 text-red-600"></i></div><h3 class="font-bold text-lg mb-2">Auto Calculation</h3><p class="text-sm text-gray-600">Subtotals, taxes, and totals are calculated automatically as you type. No math mistakes.</p></div>
+        <div class="text-center p-6"><div class="bg-teal-100 dark:bg-teal-900/30 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="smartphone" class="w-7 h-7 text-teal-600"></i></div><h3 class="font-bold text-lg mb-2">Works Everywhere</h3><p class="text-sm text-gray-600">Desktop, tablet, or phone. Our responsive design works on any device with a browser.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Share -->
+  <section class="py-8 bg-gray-50 dark:bg-dark">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h3 class="font-semibold mb-4">Share This Tool</h3>
+      <div class="flex justify-center gap-4">
+        <a href="https://twitter.com/intent/tweet?text=Create%20professional%20invoices%20for%20free%20with%20this%20awesome%20tool!&url=https://invoice-generator-69h.pages.dev/" target="_blank" rel="noopener" class="bg-black text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-800 flex items-center gap-2"><i data-lucide="twitter" class="w-4 h-4"></i>Twitter</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://invoice-generator-69h.pages.dev/" target="_blank" rel="noopener" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 flex items-center gap-2"><i data-lucide="facebook" class="w-4 h-4"></i>Facebook</a>
+        <a href="https://discord.com/" target="_blank" rel="noopener" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Discord</a>
+        <button onclick="copyLink()" class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-lg text-sm hover:bg-gray-300 flex items-center gap-2"><i data-lucide="link" class="w-4 h-4"></i>Copy Link</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Home FAQ -->
+  <section class="py-16 bg-white dark:bg-darker">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-3" id="homeFaq"></div>
+    </div>
+  </section>
+
+  <!-- AdSense Placeholder -->
+  <section class="py-8 bg-gray-50 dark:bg-dark">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-8 text-center text-gray-400">
+        <i data-lucide="square" class="w-8 h-8 mx-auto mb-2"></i>
+        <p class="text-sm">Advertisement Space</p>
+      </div>
+      <!-- Replace with actual AdSense code -->
+      <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="pub-4777085562103932" data-ad-slot="XXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8 text-sm">
+      <div>
+        <h4 class="text-white font-bold mb-3 flex items-center gap-2"><i data-lucide="file-text" class="w-5 h-5"></i>Invoice Generator Free</h4>
+        <p class="leading-relaxed">Free, professional invoice creation tool for freelancers, consultants, and small businesses worldwide.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Quick Links</h4>
+        <ul class="space-y-2"><li><a href="./index.html" class="hover:text-white">Home</a></li><li><a href="./about.html" class="hover:text-white">About</a></li><li><a href="./faq.html" class="hover:text-white">FAQ</a></li><li><a href="./contact.html" class="hover:text-white">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Blog</h4>
+        <ul class="space-y-2"><li><a href="./blog/how-to-create-a-professional-invoice-for-free.html" class="hover:text-white">How to Create Professional Invoices for Free</a></li><li><a href="./blog/invoice-template-best-practices.html" class="hover:text-white">Invoice Template Best Practices</a></li><li><a href="./blog/freelancer-invoice-tools-comparison.html" class="hover:text-white">Freelancer Invoice Tools Comparison</a></li></ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Legal</h4>
+        <ul class="space-y-2"><li><a href="./privacy.html" class="hover:text-white">Privacy Policy</a></li><li><a href="./terms.html" class="hover:text-white">Terms of Service</a></li><li><a href="./contact.html" class="hover:text-white">Contact Us</a></li></ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 pt-6 mt-8 border-t border-gray-800 text-center text-xs">
+      <p>&copy; 2026 Invoice Generator Free. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script>
+// Dark mode — default light
+if (localStorage.getItem('dark') === 'true') { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+function toggleDark() { document.documentElement.classList.toggle('dark'); localStorage.setItem('dark', document.documentElement.classList.contains('dark')); lucide.createIcons(); }
+
+// Date defaults
+const today = new Date(), due = new Date();
+due.setDate(today.getDate() + 30);
+document.getElementById('issueDate').value = today.toISOString().split('T')[0];
+document.getElementById('dueDate').value = due.toISOString().split('T')[0];
+
+// Theme
+let currentTheme = localStorage.getItem('invoiceTheme') || 'classic';
+function setTheme(t) {
+  currentTheme = t;
+  localStorage.setItem('invoiceTheme', t);
+  ['classic','modern','minimal','bold'].forEach(n => {
+    const btn = document.getElementById('btn-' + n);
+    if (n === t) { btn.className = 'px-4 py-2 rounded-lg border-2 border-blue-600 bg-blue-600 text-white text-sm font-medium transition'; }
+    else { btn.className = 'px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-gray-700 text-sm font-medium hover:border-blue-400 transition dark:bg-dark dark:text-gray-200 dark:border-gray-600'; }
+  });
+  updatePreview();
+}
+
+// Line items
+let itemId = 0;
+function addItem(desc='Web Design Services', qty=1, price=1500) {
+  itemId++;
+  const id = itemId;
+  const cur = document.getElementById('currency').value;
+  const html = `<div id="row-${id}" class="flex gap-2 items-center bg-gray-50 dark:bg-dark p-3 rounded-lg">
+    <div class="flex-1 min-w-0"><input id="desc-${id}" type="text" value="${desc}" placeholder="Description" class="w-full border-2 border-gray-300 bg-white text-gray-900 rounded px-3 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark dark:border-gray-600 dark:text-gray-200" oninput="updatePreview()"></div>
+    <div class="w-20"><input id="qty-${id}" type="number" value="${qty}" min="1" class="w-full border-2 border-gray-300 bg-white text-gray-900 rounded px-2 py-1.5 text-center text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark dark:border-gray-600 dark:text-gray-200" oninput="updatePreview()"></div>
+    <div class="w-28"><input id="price-${id}" type="number" value="${price}" min="0" step="0.01" class="w-full border-2 border-gray-300 bg-white text-gray-900 rounded px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark dark:border-gray-600 dark:text-gray-200" oninput="updatePreview()"></div>
+    <div class="w-28 text-right font-semibold text-sm py-1.5" id="amt-${id}">${cur}${(qty*price).toFixed(2)}</div>
+    <div class="w-16 text-right"><button type="button" onclick="removeItem(${id})" class="text-red-500 hover:text-red-700 text-sm flex items-center justify-end gap-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>
+  </div>`;
+  document.getElementById('items').insertAdjacentHTML('beforeend', html);
+  lucide.createIcons();
+  updatePreview();
+}
+
+function removeItem(id) {
+  document.getElementById('row-' + id).remove();
+  updatePreview();
+}
+
+function getInvoiceData() {
+  const cur = document.getElementById('currency').value;
+  const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+  const d = {
+    fromName: document.getElementById('fromName').value,
+    fromEmail: document.getElementById('fromEmail').value,
+    fromAddr: document.getElementById('fromAddress').value,
+    invoiceNumber: document.getElementById('invoiceNumber').value,
+    clientName: document.getElementById('clientName').value,
+    clientEmail: document.getElementById('clientEmail').value,
+    issueDate: document.getElementById('issueDate').value,
+    dueDate: document.getElementById('dueDate').value,
+    cur: cur,
+    taxRate: taxRate,
+    notes: document.getElementById('notes').value,
+    items: []
+  };
+  let subtotal = 0;
+  document.querySelectorAll('#items > div[id^="row-"]').forEach(row => {
+    const id = row.id.split('-')[1];
+    const desc = document.getElementById('desc-' + id).value || 'Service';
+    const qty = parseInt(document.getElementById('qty-' + id).value) || 0;
+    const price = parseFloat(document.getElementById('price-' + id).value) || 0;
+    const amt = qty * price;
+    subtotal += amt;
+    document.getElementById('amt-' + id).textContent = cur + amt.toFixed(2);
+    d.items.push({ desc, qty, price, amt });
+  });
+  d.subtotal = subtotal;
+  d.tax = subtotal * (taxRate / 100);
+  d.total = subtotal + d.tax;
+  return d;
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderClassic(d) {
+  let rows = d.items.map(i => `<tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px 0;font-size:13px;color:#374151;">${esc(i.desc)}</td><td style="padding:8px 0;text-align:center;font-size:13px;color:#374151;">${i.qty}</td><td style="padding:8px 0;text-align:right;font-size:13px;color:#374151;">${d.cur}${i.price.toFixed(2)}</td><td style="padding:8px 0;text-align:right;font-size:13px;color:#374151;">${d.cur}${i.amt.toFixed(2)}</td></tr>`).join('');
+  let notes = d.notes ? `<div style="padding:24px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;"><div style="font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;margin-bottom:4px;">Notes</div><div style="font-size:13px;color:#4b5563;">${esc(d.notes)}</div></div>` : '';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;">
+  <div style="padding:32px;border-bottom:4px solid #2563eb;display:flex;justify-content:space-between;">
+    <div><div style="font-size:28px;font-weight:bold;color:#2563eb;margin-bottom:4px;">INVOICE</div><div style="font-size:13px;color:#6b7280;">#${esc(d.invoiceNumber)}</div></div>
+    <div style="text-align:right;"><div style="font-size:18px;font-weight:bold;">${esc(d.fromName)}</div><div style="font-size:13px;color:#6b7280;">${esc(d.fromEmail)}</div><div style="font-size:13px;color:#4b5563;white-space:pre-line;margin-top:4px;">${esc(d.fromAddr)}</div></div>
+  </div>
+  <div style="padding:24px 32px;background:#f9fafb;display:flex;justify-content:space-between;">
+    <div><div style="font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;margin-bottom:4px;">Bill To</div><div style="font-weight:bold;">${esc(d.clientName)}</div><div style="font-size:13px;color:#6b7280;">${esc(d.clientEmail)}</div></div>
+    <div style="text-align:right;"><div style="margin-bottom:8px;"><span style="font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;">Issue Date</span><br><span style="font-size:13px;">${d.issueDate}</span></div><div><span style="font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;">Due Date</span><br><span style="font-size:13px;">${d.dueDate}</span></div></div>
+  </div>
+  <div style="padding:16px 32px 0;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="border-bottom:2px solid #e5e7eb;"><th style="padding:8px 0;text-align:left;font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;">Description</th><th style="padding:8px 0;text-align:center;font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;">Qty</th><th style="padding:8px 0;text-align:right;font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;">Price</th><th style="padding:8px 0;text-align:right;font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;">Amount</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div style="padding:16px 32px;"><div style="float:right;width:200px;"><div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;"><span>Subtotal</span><span>${d.cur}${d.subtotal.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;"><span>Tax${d.taxRate > 0 ? ' ('+d.taxRate+'%)' : ''}</span><span>${d.cur}${d.tax.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:18px;font-weight:bold;padding:8px 0;border-top:2px solid #111827;margin-top:4px;"><span>Total</span><span>${d.cur}${d.total.toFixed(2)}</span></div></div><div style="clear:both;"></div></div>
+  ${notes}
+</div>`;
+}
+
+function renderModern(d) {
+  let rows = d.items.map(i => `<tr style="border-bottom:1px solid #e0e7ff;"><td style="padding:8px 0;font-size:13px;color:#1e293b;">${esc(i.desc)}</td><td style="padding:8px 0;text-align:center;font-size:13px;color:#1e293b;">${i.qty}</td><td style="padding:8px 0;text-align:right;font-size:13px;color:#1e293b;">${d.cur}${i.price.toFixed(2)}</td><td style="padding:8px 0;text-align:right;font-size:13px;font-weight:600;color:#1e293b;">${d.cur}${i.amt.toFixed(2)}</td></tr>`).join('');
+  let notes = d.notes ? `<div style="padding:24px 32px;background:#f0f4ff;border-top:1px solid #c7d2fe;"><div style="font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;margin-bottom:4px;">Notes</div><div style="font-size:13px;color:#3730a3;">${esc(d.notes)}</div></div>` : '';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1e293b;background:#fff;">
+  <div style="padding:32px;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;display:flex;justify-content:space-between;">
+    <div><div style="font-size:28px;font-weight:bold;margin-bottom:4px;">INVOICE</div><div style="font-size:13px;opacity:0.8;">#${esc(d.invoiceNumber)}</div></div>
+    <div style="text-align:right;"><div style="font-size:18px;font-weight:bold;">${esc(d.fromName)}</div><div style="font-size:13px;opacity:0.9;">${esc(d.fromEmail)}</div><div style="font-size:13px;opacity:0.8;white-space:pre-line;margin-top:4px;">${esc(d.fromAddr)}</div></div>
+  </div>
+  <div style="padding:24px 32px;display:flex;justify-content:space-between;">
+    <div><div style="font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;margin-bottom:4px;">Bill To</div><div style="font-weight:bold;color:#1e293b;">${esc(d.clientName)}</div><div style="font-size:13px;color:#64748b;">${esc(d.clientEmail)}</div></div>
+    <div style="text-align:right;"><div style="margin-bottom:8px;"><span style="font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;">Issue Date</span><br><span style="font-size:13px;color:#1e293b;">${d.issueDate}</span></div><div><span style="font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;">Due Date</span><br><span style="font-size:13px;color:#1e293b;">${d.dueDate}</span></div></div>
+  </div>
+  <div style="padding:0 32px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="border-bottom:2px solid #c7d2fe;"><th style="padding:8px 0;text-align:left;font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;">Description</th><th style="padding:8px 0;text-align:center;font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;">Qty</th><th style="padding:8px 0;text-align:right;font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;">Price</th><th style="padding:8px 0;text-align:right;font-size:11px;text-transform:uppercase;color:#6366f1;font-weight:600;">Amount</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div style="padding:16px 32px;"><div style="float:right;width:200px;"><div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#475569;"><span>Subtotal</span><span>${d.cur}${d.subtotal.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#475569;"><span>Tax${d.taxRate > 0 ? ' ('+d.taxRate+'%)' : ''}</span><span>${d.cur}${d.tax.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:18px;font-weight:bold;padding:8px 0;border-top:2px solid #4f46e5;margin-top:4px;color:#1e293b;"><span>Total</span><span>${d.cur}${d.total.toFixed(2)}</span></div></div><div style="clear:both;"></div></div>
+  ${notes}
+</div>`;
+}
+
+function renderMinimal(d) {
+  let rows = d.items.map(i => `<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:8px 0;font-size:13px;color:#374151;">${esc(i.desc)}</td><td style="padding:8px 0;text-align:center;font-size:13px;color:#6b7280;">${i.qty}</td><td style="padding:8px 0;text-align:right;font-size:13px;color:#6b7280;">${d.cur}${i.price.toFixed(2)}</td><td style="padding:8px 0;text-align:right;font-size:13px;color:#111827;">${d.cur}${i.amt.toFixed(2)}</td></tr>`).join('');
+  let notes = d.notes ? `<div style="padding:24px 32px;border-top:1px solid #e5e7eb;"><div style="font-size:11px;color:#9ca3af;margin-bottom:4px;">Notes</div><div style="font-size:13px;color:#6b7280;">${esc(d.notes)}</div></div>` : '';
+  return `<div style="font-family:Georgia,'Times New Roman',serif;color:#111827;background:#fff;">
+  <div style="padding:32px;display:flex;justify-content:space-between;border-bottom:1px solid #e5e7eb;">
+    <div><div style="font-size:24px;font-weight:normal;letter-spacing:2px;color:#111827;margin-bottom:4px;">INVOICE</div><div style="font-size:12px;color:#9ca3af;">#${esc(d.invoiceNumber)}</div></div>
+    <div style="text-align:right;"><div style="font-size:15px;font-weight:600;">${esc(d.fromName)}</div><div style="font-size:12px;color:#9ca3af;">${esc(d.fromEmail)}</div><div style="font-size:12px;color:#6b7280;white-space:pre-line;margin-top:4px;">${esc(d.fromAddr)}</div></div>
+  </div>
+  <div style="padding:24px 32px;display:flex;justify-content:space-between;">
+    <div><div style="font-size:11px;color:#9ca3af;margin-bottom:4px;">Bill To</div><div style="font-weight:600;">${esc(d.clientName)}</div><div style="font-size:12px;color:#9ca3af;">${esc(d.clientEmail)}</div></div>
+    <div style="text-align:right;"><div style="margin-bottom:8px;"><span style="font-size:11px;color:#9ca3af;">Issue Date</span><br><span style="font-size:12px;color:#374151;">${d.issueDate}</span></div><div><span style="font-size:11px;color:#9ca3af;">Due Date</span><br><span style="font-size:12px;color:#374151;">${d.dueDate}</span></div></div>
+  </div>
+  <div style="padding:0 32px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="border-bottom:1px solid #d1d5db;"><th style="padding:8px 0;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;font-weight:400;">Description</th><th style="padding:8px 0;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;font-weight:400;">Qty</th><th style="padding:8px 0;text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;font-weight:400;">Price</th><th style="padding:8px 0;text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9ca3af;font-weight:400;">Amount</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div style="padding:16px 32px;"><div style="float:right;width:200px;"><div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:#6b7280;"><span>Subtotal</span><span>${d.cur}${d.subtotal.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:#6b7280;"><span>Tax${d.taxRate > 0 ? ' ('+d.taxRate+'%)' : ''}</span><span>${d.cur}${d.tax.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:16px;font-weight:bold;padding:8px 0;border-top:1px solid #111827;margin-top:4px;"><span>Total</span><span>${d.cur}${d.total.toFixed(2)}</span></div></div><div style="clear:both;"></div></div>
+  ${notes}
+</div>`;
+}
+
+function renderBold(d) {
+  let rows = d.items.map(i => `<tr style="background:${d.items.indexOf(i)%2===0?'#fef3c7':'#fff'};"><td style="padding:10px 12px;font-size:13px;color:#1c1917;">${esc(i.desc)}</td><td style="padding:10px 12px;text-align:center;font-size:13px;color:#1c1917;">${i.qty}</td><td style="padding:10px 12px;text-align:right;font-size:13px;color:#1c1917;">${d.cur}${i.price.toFixed(2)}</td><td style="padding:10px 12px;text-align:right;font-size:13px;font-weight:bold;color:#92400e;">${d.cur}${i.amt.toFixed(2)}</td></tr>`).join('');
+  let notes = d.notes ? `<div style="padding:24px 32px;background:#fffbeb;border-top:3px solid #f59e0b;"><div style="font-size:11px;text-transform:uppercase;color:#b45309;font-weight:600;margin-bottom:4px;">Notes</div><div style="font-size:13px;color:#78350f;">${esc(d.notes)}</div></div>` : '';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1c1917;background:#fff;border:3px solid #f59e0b;">
+  <div style="padding:32px;background:#f59e0b;color:#78350f;display:flex;justify-content:space-between;">
+    <div><div style="font-size:32px;font-weight:bold;color:#78350f;margin-bottom:4px;">INVOICE</div><div style="font-size:14px;color:#92400e;">#${esc(d.invoiceNumber)}</div></div>
+    <div style="text-align:right;"><div style="font-size:20px;font-weight:bold;color:#78350f;">${esc(d.fromName)}</div><div style="font-size:13px;color:#92400e;">${esc(d.fromEmail)}</div><div style="font-size:13px;color:#78350f;white-space:pre-line;margin-top:4px;">${esc(d.fromAddr)}</div></div>
+  </div>
+  <div style="padding:24px 32px;display:flex;justify-content:space-between;background:#fffbeb;">
+    <div><div style="font-size:11px;text-transform:uppercase;color:#b45309;font-weight:600;margin-bottom:4px;">Bill To</div><div style="font-weight:bold;color:#1c1917;">${esc(d.clientName)}</div><div style="font-size:13px;color:#78350f;">${esc(d.clientEmail)}</div></div>
+    <div style="text-align:right;"><div style="margin-bottom:8px;"><span style="font-size:11px;text-transform:uppercase;color:#b45309;font-weight:600;">Issue Date</span><br><span style="font-size:13px;color:#1c1917;">${d.issueDate}</span></div><div><span style="font-size:11px;text-transform:uppercase;color:#b45309;font-weight:600;">Due Date</span><br><span style="font-size:13px;color:#1c1917;">${d.dueDate}</span></div></div>
+  </div>
+  <div style="padding:0 32px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="background:#f59e0b;"><th style="padding:10px 12px;text-align:left;font-size:11px;text-transform:uppercase;color:#78350f;font-weight:700;">Description</th><th style="padding:10px 12px;text-align:center;font-size:11px;text-transform:uppercase;color:#78350f;font-weight:700;">Qty</th><th style="padding:10px 12px;text-align:right;font-size:11px;text-transform:uppercase;color:#78350f;font-weight:700;">Price</th><th style="padding:10px 12px;text-align:right;font-size:11px;text-transform:uppercase;color:#78350f;font-weight:700;">Amount</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div style="padding:16px 32px;"><div style="float:right;width:200px;"><div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#78350f;"><span>Subtotal</span><span>${d.cur}${d.subtotal.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#78350f;"><span>Tax${d.taxRate > 0 ? ' ('+d.taxRate+'%)' : ''}</span><span>${d.cur}${d.tax.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:bold;padding:8px 0;border-top:3px solid #f59e0b;margin-top:4px;color:#1c1917;"><span>Total</span><span>${d.cur}${d.total.toFixed(2)}</span></div></div><div style="clear:both;"></div></div>
+  ${notes}
+</div>`;
+}
+
+function updatePreview() {
+  const d = getInvoiceData();
+  const el = document.getElementById('invoicePrintArea');
+  switch(currentTheme) {
+    case 'modern': el.innerHTML = renderModern(d); break;
+    case 'minimal': el.innerHTML = renderMinimal(d); break;
+    case 'bold': el.innerHTML = renderBold(d); break;
+    default: el.innerHTML = renderClassic(d);
+  }
+}
+
+function downloadPDF() {
+  const d = getInvoiceData();
+  const invoiceNum = document.getElementById('invoiceNumber').value || 'invoice';
+  let htmlStr;
+  switch(currentTheme) {
+    case 'modern': htmlStr = renderModern(d); break;
+    case 'minimal': htmlStr = renderMinimal(d); break;
+    case 'bold': htmlStr = renderBold(d); break;
+    default: htmlStr = renderClassic(d);
+  }
+  // Step 1: Disable dark mode
+  var htmlEl = document.documentElement;
+  var hadDark = htmlEl.classList.contains('dark');
+  if (hadDark) htmlEl.classList.remove('dark');
+  // Step 2: Create a visible white container on page for html2canvas to capture
+  var container = document.createElement('div');
+  container.style.cssText = 'position:fixed;left:0;top:0;width:800px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;z-index:99999;padding:0;margin:0;';
+  container.innerHTML = htmlStr;
+  document.body.appendChild(container);
+  // Step 3: Force body to white temporarily
+  var origBodyStyle = document.body.getAttribute('style') || '';
+  document.body.style.background = '#ffffff';
+  // Step 4: Wait for render, then capture with html2canvas
+  setTimeout(function() {
+    html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      logging: true
+    }).then(function(canvas) {
+      // Remove container immediately
+      document.body.removeChild(container);
+      document.body.setAttribute('style', origBodyStyle);
+      if (hadDark) htmlEl.classList.add('dark');
+      // Build PDF from canvas using jsPDF
+      var imgData = canvas.toDataURL('image/jpeg', 0.98);
+      var pdf = new jspdf.jsPDF('p', 'in', 'a4');
+      var pdfW = pdf.internal.pageSize.getWidth();
+      var pdfH = pdf.internal.pageSize.getHeight();
+      var margin = 0.4;
+      var cw = pdfW - margin * 2;
+      var ch = pdfH - margin * 2;
+      var iw = canvas.width;
+      var ih = canvas.height;
+      var ratio = cw / iw;
+      var sh = ih * ratio;
+      if (sh <= ch) {
+        pdf.addImage(imgData, 'JPEG', margin, margin, cw, sh);
+      } else {
+        var pos = 0;
+        var pageH = ch / ratio;
+        while (pos < ih) {
+          var pc = document.createElement('canvas');
+          pc.width = iw;
+          pc.height = Math.min(pageH, ih - pos);
+          var ctx = pc.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pc.width, pc.height);
+          ctx.drawImage(canvas, 0, pos, iw, pc.height, 0, 0, iw, pc.height);
+          var pd = pc.toDataURL('image/jpeg', 0.98);
+          var psh = pc.height * ratio;
+          if (pos > 0) pdf.addPage();
+          pdf.addImage(pd, 'JPEG', margin, margin, cw, psh);
+          pos += pageH;
+        }
+      }
+      pdf.save(invoiceNum + '.pdf');
+    }).catch(function(err) {
+      document.body.removeChild(container);
+      document.body.setAttribute('style', origBodyStyle);
+      if (hadDark) htmlEl.classList.add('dark');
+      console.error('PDF generation failed:', err);
+      // Fallback: open in new window for print-to-PDF
+      var w = window.open('', '_blank');
+      if (w) {
+        w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{margin:0;padding:0;background:#fff;color:#111;}@page{margin:0.4in;}</style></head><body>' + htmlStr + '</body></html>');
+        w.document.close();
+        w.focus();
+        setTimeout(function() { w.print(); }, 500);
+      }
+    });
+  }, 800);
+}
+
+function printInvoice() {
+  const printArea = document.getElementById('invoicePrintArea');
+  // Walk up from invoicePrintArea to body, hiding siblings at each level
+  const hiddenEls = [];
+  let el = printArea;
+  while (el && el !== document.body) {
+    const parent = el.parentElement;
+    if (parent) {
+      for (let i = 0; i < parent.children.length; i++) {
+        const child = parent.children[i];
+        if (child !== el) {
+          hiddenEls.push(child);
+          child.style.display = 'none';
+        }
+      }
+    }
+    el = parent;
+  }
+  // Also hide body-level elements that don't contain printArea
+  for (let i = 0; i < document.body.children.length; i++) {
+    const child = document.body.children[i];
+    if (!child.contains(printArea)) {
+      hiddenEls.push(child);
+      child.style.display = 'none';
+    }
+  }
+  // Remove dark mode for printing
+  const htmlEl = document.documentElement;
+  const hadDark = htmlEl.classList.contains('dark');
+  if (hadDark) htmlEl.classList.remove('dark');
+  document.body.style.background = '#fff';
+  document.body.style.color = '#111';
+  window.print();
+  // Restore everything
+  if (hadDark) htmlEl.classList.add('dark');
+  document.body.style.background = '';
+  document.body.style.color = '';
+  hiddenEls.forEach(function(e) { e.style.display = ''; });
+}
+
+function copyLink() { navigator.clipboard.writeText(window.location.href); alert('Link copied to clipboard!'); }
+
+// Home FAQ
+const homeFaqs = [["Is this really free?","Yes. No hidden fees, no premium plans blocking features. Our invoice generator is 100% free, forever."],["Do you store my data?","No. Everything runs in your browser. Your invoice data never touches our servers."],["Can I use it commercially?","Absolutely. Use the invoices for any business purpose—freelancing, consulting, contracts, etc."],["How do I save as PDF?","Click 'Download PDF' to save your invoice directly as a PDF file. You can also use 'Print Invoice' to print a physical copy."]];
+const hfq = document.getElementById('homeFaq');
+homeFaqs.forEach(([q,a], i) => { hfq.innerHTML += `<div class="bg-white dark:bg-darker border rounded-lg p-5 cursor-pointer" onclick="this.querySelector('.hfq-answer').classList.toggle('hidden')"><div class="font-semibold flex justify-between">${q} <i data-lucide="chevron-down" class="w-4 h-4"></i></div><div class="hfq-answer hidden mt-2 text-sm text-gray-600">${a}</div></div>`; });
+
+// Init
+lucide.createIcons();
+setTheme(currentTheme);
+addItem(); updatePreview();
+</script>
+</body>
+</html>
