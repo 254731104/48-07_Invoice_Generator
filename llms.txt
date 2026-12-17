@@ -1,0 +1,24 @@
+# Invoice Generator
+
+> Free browser-based invoice generator for freelancers and small businesses: multi-currency, tax calculation, four templates and PDF export. Data stays in your browser.
+
+Base URL: https://invoice-generator-69h.pages.dev/
+
+## About
+
+Free browser-based invoice generator for freelancers and small businesses: multi-currency, tax calculation, four templates and PDF export. Data stays in your browser. All calculations run in the browser and no user data is transmitted.
+
+## Key resources
+
+- [Home](https://invoice-generator-69h.pages.dev/): the interactive tool and overview
+- [About](https://invoice-generator-69h.pages.dev/about.html): who builds this tool and how it is made
+- [FAQ](https://invoice-generator-69h.pages.dev/faq.html): frequently asked questions
+- [Privacy](https://invoice-generator-69h.pages.dev/privacy.html): data handling policy
+
+## Questions this site answers
+
+- How do I create a professional invoice?
+- What should be included on an invoice?
+- How do I calculate sales tax on an invoice?
+
+Last reviewed: 2026-12-17
